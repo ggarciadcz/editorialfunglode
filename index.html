@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portada Editorial Funglode</title>
+<meta name="claude:search" content="Maqueta de la portada de una librería y editorial en línea. Muestra un libro destacado, novedades, libros por tema en pestañas, colecciones, autores y noticias. Se puede buscar entre los libros y probar un carrito de muestra. Fondo blanco y crema, títulos con serifa en azul y acentos dorados.">
+<!-- Adobe Fonts, kit de Revista Global: solo carga en los dominios autorizados -->
+<link rel="stylesheet" href="https://use.typekit.net/tcf6llg.css">
+<!-- Respaldo mientras el kit no carga -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/cine.css">
+</head>
+<body class="cine">
+
+<!-- Portales Funglode -->
+<nav class="portales" aria-label="Portales Funglode">
+  <div class="contenedor portales__interior">
+    <div class="portales__grupo">
+      <a href="https://funglode.org" target="_blank" rel="noopener">Funglode<svg class="externo" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+      <a href="https://ggarciadcz.github.io/revista-global/" target="_blank" rel="noopener">Revista Global<svg class="externo" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+      <a href="https://bibliotecajuanbosch.org/" target="_blank" rel="noopener">Biblioteca<svg class="externo" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+      <a href="https://diccionario.funglode.org/" target="_blank" rel="noopener">Diccionario<svg class="externo" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+      <a href="https://www.globalfoundationdd.org/" target="_blank" rel="noopener">GFDD<svg class="externo" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg><span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+    </div>
+    <div class="portales__acciones">
+      <a class="idiomas__boton cuenta" href="https://editorial.funglode.org/my-account/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Mi cuenta</span></a>
+      <button type="button" class="idiomas__boton" id="abrir-carrito" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="16" cy="19.5" r="1.5"/></svg><span>Carrito</span><span class="carrito-n" id="carrito-n" aria-live="polite">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Cabecera -->
+<header class="cabecera">
+  <div class="contenedor cabecera__interior">
+    <a href="#inicio" class="cabecera__logo" aria-label="Editorial Funglode, inicio"><img src="img/logo-editorial.png" alt="Editorial Funglode" width="193" height="52"></a>
+    <nav class="menu" aria-label="Principal">
+      <button type="button" class="menu__boton" aria-expanded="false" aria-controls="mega-libros">Libros<svg class="menu__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      <div class="mega" id="mega-libros" inert>
+        <div class="contenedor mega__interior mega__interior--libros">
+          <div class="mega__lado">
+            <ul class="mega__temas">
+            <li><a class="mega__tema activo" href="#novedades" data-grupo="0"><span>Novedades</span></a></li>
+            <li><a class="mega__tema" href="#catalogo" data-grupo="1" data-tab="tab-politica"><span>Política</span><span class="mega__n">48<span class="solo-lectores"> títulos</span></span></a></li>
+            <li><a class="mega__tema" href="#catalogo" data-grupo="2" data-tab="tab-derecho"><span>Derecho</span><span class="mega__n">30<span class="solo-lectores"> títulos</span></span></a></li>
+            <li><a class="mega__tema" href="#catalogo" data-grupo="3" data-tab="tab-medio-ambiente"><span>Medio Ambiente</span><span class="mega__n">20<span class="solo-lectores"> títulos</span></span></a></li>
+            <li><a class="mega__tema" href="#catalogo" data-grupo="4" data-tab="tab-literatura"><span>Literatura</span><span class="mega__n">9<span class="solo-lectores"> títulos</span></span></a></li>
+            <li><a class="mega__tema" href="#catalogo" data-grupo="5" data-tab="tab-cultura"><span>Cultura</span><span class="mega__n">7<span class="solo-lectores"> títulos</span></span></a></li>
+            </ul>
+            <a class="mega__todo" href="#catalogo">Ver todo el catálogo<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="mega__vitrina">
+            <div class="mega__grupo activo"><a class="mega__libro" href="https://editorial.funglode.org/product/analisis-del-cristianismo-evangelico-en-la-republica-dominicana-analysis-of-evangelical-christianity-in-the-dominican-republic/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/banner-1.jpg" alt=""></span><span class="mega__titulo">Análisis del cristianismo evangélico en la República Dominicana</span><span class="mega__precio">RD$300</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/america-latina-gobernabilidad-amenzada/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-02.jpg" alt=""></span><span class="mega__titulo">América Latina: ¿gobernabilidad amenazada?</span><span class="mega__precio">RD$200</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/haciendo-realidad-un-sueno-la-educacion-superior-de-los-dominicanos-en-la-cny/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-03.jpg" alt=""></span><span class="mega__titulo">Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY</span><span class="mega__precio">RD$300</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/catedras-funglode-de-exito-empresarial-2/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-04.jpg" alt=""></span><span class="mega__titulo">Cátedras Funglode de éxito empresarial</span><span class="mega__precio">RD$700</span></a></div>
+            <div class="mega__grupo"><a class="mega__libro" href="https://editorial.funglode.org/product/50-anos-de-construccion-democratica-republica-dominicana-de-1961-a-2011-copia/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-10.jpg" alt=""></span><span class="mega__titulo">50 años de construcción democrática</span><span class="mega__precio">RD$500</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/el-mito-roto-sistema-politico-y-movimiento-popular-en-la-republica-dominicana-1961-1990/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-08.jpg" alt=""></span><span class="mega__titulo">El mito roto: sistema político y movimiento popular, 1961-1990</span><span class="mega__precio">RD$500</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/el-votante-dominicano-ciudadanos-y-elecciones-en-la-republica-dominicana/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-07.jpg" alt=""></span><span class="mega__titulo">El votante dominicano: ciudadanos y elecciones en la República Dominicana</span><span class="mega__precio">RD$600</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/reeleccion-legislativa-en-republica-dominicana-1966-2016/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-09.jpg" alt=""></span><span class="mega__titulo">Reelección legislativa en República Dominicana 1966-2016</span><span class="mega__precio">RD$200</span></a></div>
+            <div class="mega__grupo"><a class="mega__libro" href="https://editorial.funglode.org/product/feminicidios-en-republica-dominicana-durante-el-ano-2016-copia/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-12.jpg" alt=""></span><span class="mega__titulo">Derecho internacional privado de la República Dominicana</span><span class="mega__precio">RD$1,000</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/derecho-del-comercio-internacional-y-politica-comercial-de-la-republica-dominicana-copia/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-13.jpg" alt=""></span><span class="mega__titulo">El delito de opinión pública: censura, ideología y libertad de expresión</span><span class="mega__precio">RD$700</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/derecho-del-comercio-internacional-y-politica-comercial-de-la-republica-dominicana/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-14.jpg" alt=""></span><span class="mega__titulo">Derecho del comercio internacional y política comercial</span><span class="mega__precio">RD$1,000</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/la-union-europea-coleccion-pensamiento-contemporaneo-copia/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-11.jpg" alt=""></span><span class="mega__titulo">Manual de Derecho administrativo</span><span class="mega__precio">RD$1,500</span></a></div>
+            <div class="mega__grupo"><a class="mega__libro" href="https://editorial.funglode.org/product/comercio-justo-en-la-republica-dominicana-cafe-cacao-y-banano/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-25.jpg" alt=""></span><span class="mega__titulo">Comercio justo en la República Dominicana: café, cacao y banano</span><span class="mega__precio">RD$500</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/diccionario-enciclopedico-dominicano-de-medio-ambiente/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-23.jpg" alt=""></span><span class="mega__titulo">Diccionario enciclopédico dominicano de medio ambiente</span><span class="mega__precio">RD$800</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/cambio-climatico-en-la-republica-dominicana-impacto-en-los-recursos-costeros-y-las-comunidades/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-24.jpg" alt=""></span><span class="mega__titulo">Cambio climático en la República Dominicana: recursos costeros y comunidades</span><span class="mega__precio">RD$500</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/rd-44-infraestructura-para-el-desarrollo-sostenible/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-26.jpg" alt=""></span><span class="mega__titulo">RD 2044: Infraestructura para el Desarrollo Sostenible</span><span class="mega__precio">RD$1,000</span></a></div>
+            <div class="mega__grupo"><a class="mega__libro" href="https://editorial.funglode.org/product/la-fiesta-del-rey-acab/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-19.jpg" alt=""></span><span class="mega__titulo">La fiesta del rey Acab</span><span class="mega__precio">RD$700</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/literatura-dominicana-en-los-estados-unidos-historia-y-trayectoria/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-20.jpg" alt=""></span><span class="mega__titulo">Literatura dominicana en los Estados Unidos</span><span class="mega__precio">RD$300</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/juan-bosch-y-la-canonizacion-de-la-narrativa-dominicana/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-21.jpg" alt=""></span><span class="mega__titulo">Juan Bosch y la canonización de la narrativa dominicana</span><span class="mega__precio">RD$700</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/el-calie-y-otros-cuentos/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-22.jpg" alt=""></span><span class="mega__titulo">El calié y otros cuentos</span><span class="mega__precio">RD$300</span></a></div>
+            <div class="mega__grupo"><a class="mega__libro" href="https://editorial.funglode.org/product/la-gran-aventura-de-la-bachata-urbana/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-00.jpg" alt=""></span><span class="mega__titulo">La gran Aventura de la bachata urbana</span><span class="mega__precio">RD$500</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-3/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-15.jpg" alt=""></span><span class="mega__titulo">Diccionario cultural dominicano</span><span class="mega__precio">RD$1,800</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-2/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-17.jpg" alt=""></span><span class="mega__titulo">El discurso temático en la producción fílmica dominicana</span><span class="mega__precio">RD$700</span></a><a class="mega__libro" href="https://editorial.funglode.org/product/identidad-y-proyecto-de-nacion/" target="_blank" rel="noopener"><span class="mega__tapa"><img src="img/libro-18.jpg" alt=""></span><span class="mega__titulo">Identidad y proyecto de nación</span><span class="mega__precio">RD$400</span></a></div>
+          </div>
+          <a class="mega__destacado" href="https://editorial.funglode.org/product/industrias-culturales-retos-para-el-desarrollo-cultural/" target="_blank" rel="noopener">
+            <span class="mega__destacado-texto"><span class="mega__etiqueta">Libro destacado</span><span class="mega__destacado-titulo">Lo dominicano / All Things Dominican</span><span class="mega__destacado-autor">Natasha Despotovic</span><span class="mega__destacado-pie">Ver el libro<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+            <img src="img/libro-16.jpg" alt="">
+          </a>
+        </div>
+      </div>
+      <button type="button" class="menu__boton" aria-expanded="false" aria-controls="mega-colecciones">Colecciones<svg class="menu__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+      <div class="mega" id="mega-colecciones" inert>
+        <div class="contenedor mega__interior mega__interior--colecciones">
+          <ul class="mega__colecciones">
+            <li><a class="mega__coleccion" style="--fondo:#c9d8f0" href="#colecciones"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg></span><span class="mega__nombre">Cátedra Juan Bosch</span><span class="mega__linea">Su vida, su obra y su pensamiento</span></a></li>
+            <li><a class="mega__coleccion" style="--fondo:#f1df9c" href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-3/" target="_blank" rel="noopener"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 12l3-6 3 6M10 10h4"/></svg></span><span class="mega__nombre">Diccionario Cultural Dominicano</span><span class="mega__linea">De la A a la Z, por Jimmy Sierra</span></a></li>
+            <li><a class="mega__coleccion" style="--fondo:#8fa8e6" href="#colecciones"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span><span class="mega__nombre">Anuario Dominicano de Propiedad Intelectual</span><span class="mega__linea">Derechos de autor, marcas y patentes</span></a></li>
+            <li><a class="mega__coleccion" style="--fondo:#f0c419" href="#colecciones"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg></span><span class="mega__nombre">Cuadernos del OPD</span><span class="mega__linea">Salud pública y elecciones, con datos</span></a></li>
+            <li><a class="mega__coleccion" style="--fondo:#c9d8f0" href="#colecciones"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 5H4c0 3 1 5 3 5M17 5h3c0 3-1 5-3 5M12 13v4M8 20h8"/></svg></span><span class="mega__nombre">Premios Funglode/GFDD</span><span class="mega__linea">Las obras ganadoras de cada año</span></a></li>
+            <li><a class="mega__coleccion" style="--fondo:#f1df9c" href="#colecciones"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="mega__nombre">Pensamiento Contemporáneo</span><span class="mega__linea">Ideas y debates de hoy</span></a></li>
+            <li><a class="mega__coleccion" style="--fondo:#8fa8e6" href="#colecciones"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21"/></svg></span><span class="mega__nombre">Estudios y Reflexiones</span><span class="mega__linea">Investigaciones sobre el país</span></a></li>
+            <li><a class="mega__coleccion" style="--fondo:#f0c419" href="#colecciones"><span class="mega__icono"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="mega__nombre">Tratados y Acuerdos Internacionales</span><span class="mega__linea">Los tratados del país, 1844-1998</span></a></li>
+          </ul>
+          <a class="mega__todo" href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener">Ver todas las colecciones<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <a href="#autores">Autores</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <form class="buscador" role="search" id="buscador">
+      <label for="q" class="solo-lectores">Buscar en Editorial Funglode</label>
+      <input id="q" type="search" placeholder="Buscar libros, autores, temas" autocomplete="off">
+      <button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    </form>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- Resultados de búsqueda (oculto hasta que se busca) -->
+<section class="contenedor resultados-busqueda" id="resultados" hidden aria-labelledby="resultados-titulo">
+  <div class="destacado__cabecera">
+    <h2 class="titulo-seccion destacado__encabezado" id="resultados-titulo" tabindex="-1"></h2>
+    <button type="button" class="enlace" id="cerrar-busqueda">Cerrar búsqueda</button>
+  </div>
+  <p class="resultados-nota">La maqueta busca solo entre los libros que aparecen en esta página.</p>
+  <div class="libros" id="resultados-lista"></div>
+</section>
+
+<!-- Banner principal: con un solo libro queda fijo, con varios pasa solo -->
+<section class="numero" id="banner" aria-label="Libros destacados">
+  <div class="banner__pila">
+    <div class="banner__lamina activa banner__lamina--foto" role="group" aria-label="1 de 4">
+      <img class="banner__fondo" src="img/fondo-guitarra.jpg" alt="">
+      <div class="contenedor banner__interior">
+        <div class="numero__texto" data-id="0" data-titulo="La gran Aventura de la bachata urbana" data-autor="Máximo Jiménez" data-precio="500" data-tema="Cultura">
+          <div class="numero__etiqueta">Cultura</div>
+          <h1 class="numero__titulo"><a href="https://editorial.funglode.org/product/la-gran-aventura-de-la-bachata-urbana/" target="_blank" rel="noopener">La gran Aventura de la bachata urbana</a></h1>
+          <p class="banner__dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V5a1 1 0 0 1 1-1h7l8 8-8 8zM8.5 8.5h.01"/></svg>En oferta</p>
+          <p class="numero__resumen">Máximo Jiménez cuenta la historia del grupo Aventura a partir de una investigación propia. Con prólogo de José Rafael Lantigua.</p>
+          <div class="banner__compra">
+            <button type="button" class="banner__anadir libro__anadir--hero" aria-label="Añadir al carrito: La gran Aventura de la bachata urbana"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.5M9 20h.01M17 20h.01"/></svg>Añadir al carrito</button>
+            <a class="banner__ver" href="https://editorial.funglode.org/product/la-gran-aventura-de-la-bachata-urbana/" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 6.5 4.2 2.5 4.5v13.5c4-.3 7.5.3 9.5 2 2-1.7 5.5-2.3 9.5-2V4.5c-4-.3-7.5.3-9.5 2zM12 6.5V20"/></svg><span>Ver el libro<span class="solo-lectores">: La gran Aventura de la bachata urbana (se abre en otra pestaña)</span></span></a>
+          </div>
+          <p class="banner__precio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg><strong>RD$500</strong><s><span class="solo-lectores">Antes </span>RD$800</s><span>Disponible</span></p>
+        </div>
+        <a class="banner__portada" href="https://editorial.funglode.org/product/la-gran-aventura-de-la-bachata-urbana/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="numero__portada" src="img/libro-00.jpg" alt="" width="512" height="770"></a>
+      </div>
+    </div>
+    <div class="banner__lamina banner__lamina--foto" role="group" aria-label="2 de 4" inert>
+      <img class="banner__fondo" src="img/fondo-iglesia.jpg" alt="">
+      <div class="contenedor banner__interior">
+        <div class="numero__texto" data-id="1" data-titulo="Análisis del cristianismo evangélico en la República Dominicana" data-autor="Christine C. Davidson" data-precio="300" data-tema="Temas Sociales">
+          <div class="numero__etiqueta">Serie Estudios y Reflexiones</div>
+          <h2 class="numero__titulo"><a href="https://editorial.funglode.org/product/analisis-del-cristianismo-evangelico-en-la-republica-dominicana-analysis-of-evangelical-christianity-in-the-dominican-republic/" target="_blank" rel="noopener">Análisis del cristianismo evangélico en la República Dominicana</a></h2>
+          <p class="banner__dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Edición bilingüe, español e inglés</p>
+          <p class="numero__resumen">Christine C. Davidson examina la presencia histórica del cristianismo evangélico en el país a través de dos iglesias.</p>
+          <div class="banner__compra">
+            <button type="button" class="banner__anadir libro__anadir--hero" aria-label="Añadir al carrito: Análisis del cristianismo evangélico en la República Dominicana"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.5M9 20h.01M17 20h.01"/></svg>Añadir al carrito</button>
+            <a class="banner__ver" href="https://editorial.funglode.org/product/analisis-del-cristianismo-evangelico-en-la-republica-dominicana-analysis-of-evangelical-christianity-in-the-dominican-republic/" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 6.5 4.2 2.5 4.5v13.5c4-.3 7.5.3 9.5 2 2-1.7 5.5-2.3 9.5-2V4.5c-4-.3-7.5.3-9.5 2zM12 6.5V20"/></svg><span>Ver el libro<span class="solo-lectores">: Análisis del cristianismo evangélico en la República Dominicana (se abre en otra pestaña)</span></span></a>
+          </div>
+          <p class="banner__precio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg><strong>RD$300</strong><span>Disponible</span></p>
+        </div>
+        <a class="banner__portada" href="https://editorial.funglode.org/product/analisis-del-cristianismo-evangelico-en-la-republica-dominicana-analysis-of-evangelical-christianity-in-the-dominican-republic/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="numero__portada" src="img/banner-1.jpg" alt="" width="680" height="1002"></a>
+      </div>
+    </div>
+    <div class="banner__lamina banner__lamina--foto" role="group" aria-label="3 de 4" inert>
+      <img class="banner__fondo" src="img/fondo-congreso.jpg" alt="">
+      <div class="contenedor banner__interior">
+        <div class="numero__texto" data-id="2" data-titulo="América Latina: ¿gobernabilidad amenazada?" data-autor="Alain Touraine, Ernesto Samper y otros" data-precio="200" data-tema="Política">
+          <div class="numero__etiqueta">Grupo Biarritz</div>
+          <h2 class="numero__titulo"><a href="https://editorial.funglode.org/product/america-latina-gobernabilidad-amenzada/" target="_blank" rel="noopener">América Latina: ¿gobernabilidad amenazada?</a></h2>
+          <p class="banner__dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Con prólogo de Didier Borotra</p>
+          <p class="numero__resumen">Reflexiones del I Encuentro del Grupo Biarritz sobre los desafíos políticos, económicos y sociales de la región ante la globalización.</p>
+          <div class="banner__compra">
+            <button type="button" class="banner__anadir libro__anadir--hero" aria-label="Añadir al carrito: América Latina: ¿gobernabilidad amenazada?"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.5M9 20h.01M17 20h.01"/></svg>Añadir al carrito</button>
+            <a class="banner__ver" href="https://editorial.funglode.org/product/america-latina-gobernabilidad-amenzada/" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 6.5 4.2 2.5 4.5v13.5c4-.3 7.5.3 9.5 2 2-1.7 5.5-2.3 9.5-2V4.5c-4-.3-7.5.3-9.5 2zM12 6.5V20"/></svg><span>Ver el libro<span class="solo-lectores">: América Latina: ¿gobernabilidad amenazada? (se abre en otra pestaña)</span></span></a>
+          </div>
+          <p class="banner__precio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg><strong>RD$200</strong><span>Disponible</span></p>
+        </div>
+        <a class="banner__portada" href="https://editorial.funglode.org/product/america-latina-gobernabilidad-amenzada/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="numero__portada" src="img/banner-2.jpg" alt="" width="680" height="1018"></a>
+      </div>
+    </div>
+    <div class="banner__lamina banner__lamina--foto" role="group" aria-label="4 de 4" inert>
+      <img class="banner__fondo" src="img/fondo-city-college.jpg" alt="">
+      <div class="contenedor banner__interior">
+        <div class="numero__texto" data-id="3" data-titulo="Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY" data-autor="Julián A. Valdés Ramírez" data-precio="300" data-tema="Educación">
+          <div class="numero__etiqueta">Educación superior</div>
+          <h2 class="numero__titulo"><a href="https://editorial.funglode.org/product/haciendo-realidad-un-sueno-la-educacion-superior-de-los-dominicanos-en-la-cny/" target="_blank" rel="noopener">Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY</a></h2>
+          <p class="banner__dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Con prólogo de Pablo Ulloa</p>
+          <p class="numero__resumen">Julián A. Valdés Ramírez analiza la población dominicana en Estados Unidos y su relación con la educación superior.</p>
+          <div class="banner__compra">
+            <button type="button" class="banner__anadir libro__anadir--hero" aria-label="Añadir al carrito: Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H6.5M9 20h.01M17 20h.01"/></svg>Añadir al carrito</button>
+            <a class="banner__ver" href="https://editorial.funglode.org/product/haciendo-realidad-un-sueno-la-educacion-superior-de-los-dominicanos-en-la-cny/" target="_blank" rel="noopener"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 6.5 4.2 2.5 4.5v13.5c4-.3 7.5.3 9.5 2 2-1.7 5.5-2.3 9.5-2V4.5c-4-.3-7.5.3-9.5 2zM12 6.5V20"/></svg><span>Ver el libro<span class="solo-lectores">: Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY (se abre en otra pestaña)</span></span></a>
+          </div>
+          <p class="banner__precio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg><strong>RD$300</strong><span>Disponible</span></p>
+        </div>
+        <a class="banner__portada" href="https://editorial.funglode.org/product/haciendo-realidad-un-sueno-la-educacion-superior-de-los-dominicanos-en-la-cny/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="numero__portada" src="img/banner-3.jpg" alt="" width="680" height="968"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Empieza aquí -->
+<section class="contenedor que-leer">
+  <h2 class="que-leer__titulo">Empieza aquí</h2>
+  <div class="accesos">
+    <a href="#catalogo" class="acceso acceso--azul">
+      <span class="acceso__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span>
+      <span class="acceso__nombre">Libros por tema</span>
+      <span class="acceso__flecha"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a href="#colecciones" class="acceso acceso--dorado">
+      <span class="acceso__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z"/></svg></span>
+      <span class="acceso__nombre">Colecciones</span>
+      <span class="acceso__flecha"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a href="#descargas" class="acceso acceso--azul-2">
+      <span class="acceso__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+      <span class="acceso__nombre">Catálogo completo</span>
+      <span class="acceso__flecha"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- Novedades -->
+<section id="novedades" class="contenedor numeros-bloque">
+  <h2 class="titulo-seccion titulo-seccion--etiqueta">Novedades</h2>
+  <div class="libros">
+      <article class="libro" data-id="1" data-titulo="Análisis del cristianismo evangélico en la República Dominicana" data-autor="Christine C. Davidson" data-precio="300" data-tema="Temas Sociales">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/analisis-del-cristianismo-evangelico-en-la-republica-dominicana-analysis-of-evangelical-christianity-in-the-dominican-republic/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-01.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/analisis-del-cristianismo-evangelico-en-la-republica-dominicana-analysis-of-evangelical-christianity-in-the-dominican-republic/" target="_blank" rel="noopener">Análisis del cristianismo evangélico en la República Dominicana</a></h3>
+        <p class="libro__autor">Christine C. Davidson</p>
+        <div class="libro__compra"><span class="libro__precio">RD$300</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Análisis del cristianismo evangélico en la República Dominicana"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="2" data-titulo="América Latina: ¿gobernabilidad amenazada?" data-autor="Alain Touraine, Ernesto Samper y otros" data-precio="200" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/america-latina-gobernabilidad-amenzada/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-02.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/america-latina-gobernabilidad-amenzada/" target="_blank" rel="noopener">América Latina: ¿gobernabilidad amenazada?</a></h3>
+        <p class="libro__autor">Alain Touraine, Ernesto Samper y otros</p>
+        <div class="libro__compra"><span class="libro__precio">RD$200</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: América Latina: ¿gobernabilidad amenazada?"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="3" data-titulo="Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY" data-autor="Julián A. Valdés Ramírez" data-precio="300" data-tema="Educación">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/haciendo-realidad-un-sueno-la-educacion-superior-de-los-dominicanos-en-la-cny/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-03.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/haciendo-realidad-un-sueno-la-educacion-superior-de-los-dominicanos-en-la-cny/" target="_blank" rel="noopener">Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY</a></h3>
+        <p class="libro__autor">Julián A. Valdés Ramírez</p>
+        <div class="libro__compra"><span class="libro__precio">RD$300</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Haciendo realidad un sueño: la educación superior de los dominicanos en la CNY"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="4" data-titulo="Cátedras Funglode de éxito empresarial" data-autor="José Báez Guerrero, editor" data-precio="700" data-tema="Economía">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/catedras-funglode-de-exito-empresarial-2/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-04.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/catedras-funglode-de-exito-empresarial-2/" target="_blank" rel="noopener">Cátedras Funglode de éxito empresarial</a></h3>
+        <p class="libro__autor">José Báez Guerrero, editor</p>
+        <div class="libro__compra"><span class="libro__precio">RD$700</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Cátedras Funglode de éxito empresarial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="5" data-titulo="La genética del constitucionalismo moderno" data-autor="H. Itziar Caballero Camino" data-precio="1000" data-tema="Derecho">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/la-genetica-del-constitucionalismo-moderno/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-05.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/la-genetica-del-constitucionalismo-moderno/" target="_blank" rel="noopener">La genética del constitucionalismo moderno</a></h3>
+        <p class="libro__autor">H. Itziar Caballero Camino</p>
+        <div class="libro__compra"><span class="libro__precio">RD$1,000</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: La genética del constitucionalismo moderno"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="6" data-titulo="Análisis de la programación de la televisión abierta dominicana" data-autor="Elina María Cruz, coordinadora" data-precio="600" data-tema="Comunicación">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/analisis-de-la-programacion-de-la-television-abierta-dominicana/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-06.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/analisis-de-la-programacion-de-la-television-abierta-dominicana/" target="_blank" rel="noopener">Análisis de la programación de la televisión abierta dominicana</a></h3>
+        <p class="libro__autor">Elina María Cruz, coordinadora</p>
+        <div class="libro__compra"><span class="libro__precio">RD$600</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Análisis de la programación de la televisión abierta dominicana"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+  </div>
+  <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener" class="boton-negro">Ver todos los libros <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+
+<!-- Juan Bosch -->
+<section class="archivo-hero bosch" aria-labelledby="bosch-titulo">
+  <div class="contenedor bosch__interior">
+    <div class="archivo-hero__texto">
+      <div class="archivo-hero__etiqueta">Lecturas</div>
+      <h2 class="archivo-hero__titulo" id="bosch-titulo">Juan Bosch: el escritor, el político y su tiempo</h2>
+      <a href="https://editorial.funglode.org/?s=juan+bosch&amp;post_type=product" target="_blank" rel="noopener" class="archivo-hero__boton">Ver los libros <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="bosch__carrusel">
+      <ul class="bosch__pista" id="pista-bosch" tabindex="0" aria-label="Libros sobre Juan Bosch">
+        <li><a href="https://editorial.funglode.org/product/ideas-en-conflicto-dialogo-postumo-entre-juan-bosch-y-john-bartlow-martin/" target="_blank" rel="noopener">
+          <img src="img/bosch-1.jpg" alt="Ideas en conflicto">
+        </a></li>
+        <li><a href="https://editorial.funglode.org/product/juan-bosch-y-la-canonizacion-de-la-narrativa-dominicana/" target="_blank" rel="noopener">
+          <img src="img/bosch-2.jpg" alt="Juan Bosch y la canonización de la narrativa dominicana">
+        </a></li>
+        <li><a href="https://editorial.funglode.org/product/de-america-soy-hijo-coleccion-catedra-juan-bosch/" target="_blank" rel="noopener">
+          <img src="img/bosch-3.jpg" alt="De América soy hijo">
+        </a></li>
+        <li><a href="https://editorial.funglode.org/product/anuario-catedra-juan-bosch/" target="_blank" rel="noopener">
+          <img src="img/bosch-4.jpg" alt="Anuario Cátedra Juan Bosch">
+        </a></li>
+        <li><a href="https://editorial.funglode.org/product/juan-bosch-en-cuba-tomo-i-coleccion-catedra-juan-bosch/" target="_blank" rel="noopener">
+          <img src="img/bosch-5.jpg" alt="Juan Bosch en Cuba, tomo I">
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Explora por tema -->
+<section class="contenedor tema" id="catalogo" data-pestanas>
+  <h2 class="titulo-seccion destacado__encabezado">Explora por tema</h2>
+  <div class="pestanas" role="tablist" aria-label="Temas del catálogo">
+    <button type="button" role="tab" class="pestana" id="tab-politica" aria-controls="panel-politica" aria-selected="true" tabindex="0">Política <span class="pestana__n">48</span></button>
+    <button type="button" role="tab" class="pestana" id="tab-derecho" aria-controls="panel-derecho" aria-selected="false" tabindex="-1">Derecho <span class="pestana__n">30</span></button>
+    <button type="button" role="tab" class="pestana" id="tab-cultura" aria-controls="panel-cultura" aria-selected="false" tabindex="-1">Cultura <span class="pestana__n">7</span></button>
+    <button type="button" role="tab" class="pestana" id="tab-literatura" aria-controls="panel-literatura" aria-selected="false" tabindex="-1">Literatura <span class="pestana__n">9</span></button>
+    <button type="button" role="tab" class="pestana" id="tab-medio-ambiente" aria-controls="panel-medio-ambiente" aria-selected="false" tabindex="-1">Medio Ambiente <span class="pestana__n">20</span></button>
+  </div>
+  <div role="tabpanel" class="tema__panel" id="panel-politica" aria-labelledby="tab-politica">
+    <div class="libros libros--4">
+      <article class="libro" data-id="10" data-titulo="50 años de construcción democrática" data-autor="Julián Valdés, coordinador" data-precio="500" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/50-anos-de-construccion-democratica-republica-dominicana-de-1961-a-2011-copia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-10.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/50-anos-de-construccion-democratica-republica-dominicana-de-1961-a-2011-copia/" target="_blank" rel="noopener">50 años de construcción democrática</a></h3>
+        <p class="libro__autor">Julián Valdés, coordinador</p>
+        <div class="libro__compra"><span class="libro__precio">RD$500</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: 50 años de construcción democrática"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="8" data-titulo="El mito roto: sistema político y movimiento popular, 1961-1990" data-autor="Laura Faxas" data-precio="500" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/el-mito-roto-sistema-politico-y-movimiento-popular-en-la-republica-dominicana-1961-1990/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-08.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/el-mito-roto-sistema-politico-y-movimiento-popular-en-la-republica-dominicana-1961-1990/" target="_blank" rel="noopener">El mito roto: sistema político y movimiento popular, 1961-1990</a></h3>
+        <p class="libro__autor">Laura Faxas</p>
+        <div class="libro__compra"><span class="libro__precio">RD$500</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: El mito roto: sistema político y movimiento popular, 1961-1990"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="7" data-titulo="El votante dominicano: ciudadanos y elecciones en la República Dominicana" data-autor="Mariano Torcal, Leticia M. Ruiz y Gerardo Maldonado" data-precio="600" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/el-votante-dominicano-ciudadanos-y-elecciones-en-la-republica-dominicana/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-07.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/el-votante-dominicano-ciudadanos-y-elecciones-en-la-republica-dominicana/" target="_blank" rel="noopener">El votante dominicano: ciudadanos y elecciones en la República Dominicana</a></h3>
+        <p class="libro__autor">Mariano Torcal, Leticia M. Ruiz y Gerardo Maldonado</p>
+        <div class="libro__compra"><span class="libro__precio">RD$600</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: El votante dominicano: ciudadanos y elecciones en la República Dominicana"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="9" data-titulo="Reelección legislativa en República Dominicana 1966-2016" data-autor="Flor Batista Polo y Jean David de Jesús Adón" data-precio="200" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/reeleccion-legislativa-en-republica-dominicana-1966-2016/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-09.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/reeleccion-legislativa-en-republica-dominicana-1966-2016/" target="_blank" rel="noopener">Reelección legislativa en República Dominicana 1966-2016</a></h3>
+        <p class="libro__autor">Flor Batista Polo y Jean David de Jesús Adón</p>
+        <div class="libro__compra"><span class="libro__precio">RD$200</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Reelección legislativa en República Dominicana 1966-2016"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+    </div>
+  </div>
+  <div role="tabpanel" class="tema__panel" id="panel-derecho" aria-labelledby="tab-derecho" hidden>
+    <div class="libros libros--4">
+      <article class="libro" data-id="12" data-titulo="Derecho internacional privado de la República Dominicana" data-autor="José Carlos Fernández Rozas y otros" data-precio="1000" data-tema="Derecho">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/feminicidios-en-republica-dominicana-durante-el-ano-2016-copia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-12.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/feminicidios-en-republica-dominicana-durante-el-ano-2016-copia/" target="_blank" rel="noopener">Derecho internacional privado de la República Dominicana</a></h3>
+        <p class="libro__autor">José Carlos Fernández Rozas y otros</p>
+        <div class="libro__compra"><span class="libro__precio">RD$1,000</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Derecho internacional privado de la República Dominicana"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="13" data-titulo="El delito de opinión pública: censura, ideología y libertad de expresión" data-autor="Leonel Fernández" data-precio="700" data-tema="Derecho">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/derecho-del-comercio-internacional-y-politica-comercial-de-la-republica-dominicana-copia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-13.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/derecho-del-comercio-internacional-y-politica-comercial-de-la-republica-dominicana-copia/" target="_blank" rel="noopener">El delito de opinión pública: censura, ideología y libertad de expresión</a></h3>
+        <p class="libro__autor">Leonel Fernández</p>
+        <div class="libro__compra"><span class="libro__precio">RD$700</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: El delito de opinión pública: censura, ideología y libertad de expresión"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="14" data-titulo="Derecho del comercio internacional y política comercial" data-autor="José Carlos Fernández Rozas y Leidylin Contreras" data-precio="1000" data-tema="Derecho">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/derecho-del-comercio-internacional-y-politica-comercial-de-la-republica-dominicana/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-14.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/derecho-del-comercio-internacional-y-politica-comercial-de-la-republica-dominicana/" target="_blank" rel="noopener">Derecho del comercio internacional y política comercial</a></h3>
+        <p class="libro__autor">José Carlos Fernández Rozas y Leidylin Contreras</p>
+        <div class="libro__compra"><span class="libro__precio">RD$1,000</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Derecho del comercio internacional y política comercial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="11" data-titulo="Manual de Derecho administrativo" data-autor="Ricardo Rivero Ortega y Francisco Ortega Polanco" data-precio="1500" data-tema="Derecho">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/la-union-europea-coleccion-pensamiento-contemporaneo-copia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-11.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/la-union-europea-coleccion-pensamiento-contemporaneo-copia/" target="_blank" rel="noopener">Manual de Derecho administrativo</a></h3>
+        <p class="libro__autor">Ricardo Rivero Ortega y Francisco Ortega Polanco</p>
+        <div class="libro__compra"><span class="libro__precio">RD$1,500</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Manual de Derecho administrativo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+    </div>
+  </div>
+  <div role="tabpanel" class="tema__panel" id="panel-cultura" aria-labelledby="tab-cultura" hidden>
+    <div class="libros libros--4">
+      <article class="libro" data-id="15" data-titulo="Diccionario cultural dominicano" data-autor="Jimmy Sierra" data-precio="1800" data-tema="Cultura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-3/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-15.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-3/" target="_blank" rel="noopener">Diccionario cultural dominicano</a></h3>
+        <p class="libro__autor">Jimmy Sierra</p>
+        <div class="libro__compra"><span class="libro__precio">RD$1,800</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Diccionario cultural dominicano"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="17" data-titulo="El discurso temático en la producción fílmica dominicana" data-autor="Félix Manuel Lora R." data-precio="700" data-tema="Cultura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-2/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-17.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-2/" target="_blank" rel="noopener">El discurso temático en la producción fílmica dominicana</a></h3>
+        <p class="libro__autor">Félix Manuel Lora R.</p>
+        <div class="libro__compra"><span class="libro__precio">RD$700</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: El discurso temático en la producción fílmica dominicana"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="16" data-titulo="Lo dominicano / All Things Dominican" data-autor="Natasha Despotovic" data-precio="2000" data-tema="Cultura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/industrias-culturales-retos-para-el-desarrollo-cultural/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-16.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/industrias-culturales-retos-para-el-desarrollo-cultural/" target="_blank" rel="noopener">Lo dominicano / All Things Dominican</a></h3>
+        <p class="libro__autor">Natasha Despotovic</p>
+        <div class="libro__compra"><span class="libro__precio">RD$2,000</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Lo dominicano / All Things Dominican"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="18" data-titulo="Identidad y proyecto de nación" data-autor="" data-precio="400" data-tema="Cultura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/identidad-y-proyecto-de-nacion/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-18.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/identidad-y-proyecto-de-nacion/" target="_blank" rel="noopener">Identidad y proyecto de nación</a></h3>
+        <p class="libro__autor"></p>
+        <div class="libro__compra"><span class="libro__precio">RD$400</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Identidad y proyecto de nación"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+    </div>
+  </div>
+  <div role="tabpanel" class="tema__panel" id="panel-literatura" aria-labelledby="tab-literatura" hidden>
+    <div class="libros libros--4">
+      <article class="libro" data-id="19" data-titulo="La fiesta del rey Acab" data-autor="Enrique Lafourcade" data-precio="700" data-tema="Literatura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/la-fiesta-del-rey-acab/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-19.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/la-fiesta-del-rey-acab/" target="_blank" rel="noopener">La fiesta del rey Acab</a></h3>
+        <p class="libro__autor">Enrique Lafourcade</p>
+        <div class="libro__compra"><span class="libro__precio">RD$700</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: La fiesta del rey Acab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="20" data-titulo="Literatura dominicana en los Estados Unidos" data-autor="Franklin Gutiérrez, Marianela Medrano y otros" data-precio="300" data-tema="Literatura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/literatura-dominicana-en-los-estados-unidos-historia-y-trayectoria/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-20.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/literatura-dominicana-en-los-estados-unidos-historia-y-trayectoria/" target="_blank" rel="noopener">Literatura dominicana en los Estados Unidos</a></h3>
+        <p class="libro__autor">Franklin Gutiérrez, Marianela Medrano y otros</p>
+        <div class="libro__compra"><span class="libro__precio">RD$300</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Literatura dominicana en los Estados Unidos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="21" data-titulo="Juan Bosch y la canonización de la narrativa dominicana" data-autor="Coronada Pichardo Niño" data-precio="700" data-tema="Literatura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/juan-bosch-y-la-canonizacion-de-la-narrativa-dominicana/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-21.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/juan-bosch-y-la-canonizacion-de-la-narrativa-dominicana/" target="_blank" rel="noopener">Juan Bosch y la canonización de la narrativa dominicana</a></h3>
+        <p class="libro__autor">Coronada Pichardo Niño</p>
+        <div class="libro__compra"><span class="libro__precio">RD$700</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Juan Bosch y la canonización de la narrativa dominicana"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="22" data-titulo="El calié y otros cuentos" data-autor="Félix Gerónimo y otros" data-precio="300" data-tema="Literatura">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/el-calie-y-otros-cuentos/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-22.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/el-calie-y-otros-cuentos/" target="_blank" rel="noopener">El calié y otros cuentos</a></h3>
+        <p class="libro__autor">Félix Gerónimo y otros</p>
+        <div class="libro__compra"><span class="libro__precio">RD$300</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: El calié y otros cuentos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+    </div>
+  </div>
+  <div role="tabpanel" class="tema__panel" id="panel-medio-ambiente" aria-labelledby="tab-medio-ambiente" hidden>
+    <div class="libros libros--4">
+      <article class="libro" data-id="25" data-titulo="Comercio justo en la República Dominicana: café, cacao y banano" data-autor="Marco Coscione" data-precio="500" data-tema="Medio Ambiente">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/comercio-justo-en-la-republica-dominicana-cafe-cacao-y-banano/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-25.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/comercio-justo-en-la-republica-dominicana-cafe-cacao-y-banano/" target="_blank" rel="noopener">Comercio justo en la República Dominicana: café, cacao y banano</a></h3>
+        <p class="libro__autor">Marco Coscione</p>
+        <div class="libro__compra"><span class="libro__precio">RD$500</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Comercio justo en la República Dominicana: café, cacao y banano"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="23" data-titulo="Diccionario enciclopédico dominicano de medio ambiente" data-autor="Natasha Despotovic" data-precio="800" data-tema="Medio Ambiente">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/diccionario-enciclopedico-dominicano-de-medio-ambiente/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-23.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/diccionario-enciclopedico-dominicano-de-medio-ambiente/" target="_blank" rel="noopener">Diccionario enciclopédico dominicano de medio ambiente</a></h3>
+        <p class="libro__autor">Natasha Despotovic</p>
+        <div class="libro__compra"><span class="libro__precio">RD$800</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Diccionario enciclopédico dominicano de medio ambiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="24" data-titulo="Cambio climático en la República Dominicana: recursos costeros y comunidades" data-autor="Matt Rosa y Hilary Lohmann" data-precio="500" data-tema="Medio Ambiente">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/cambio-climatico-en-la-republica-dominicana-impacto-en-los-recursos-costeros-y-las-comunidades/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-24.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/cambio-climatico-en-la-republica-dominicana-impacto-en-los-recursos-costeros-y-las-comunidades/" target="_blank" rel="noopener">Cambio climático en la República Dominicana: recursos costeros y comunidades</a></h3>
+        <p class="libro__autor">Matt Rosa y Hilary Lohmann</p>
+        <div class="libro__compra"><span class="libro__precio">RD$500</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Cambio climático en la República Dominicana: recursos costeros y comunidades"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="26" data-titulo="RD 2044: Infraestructura para el Desarrollo Sostenible" data-autor="" data-precio="1000" data-tema="Medio Ambiente">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/rd-44-infraestructura-para-el-desarrollo-sostenible/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-26.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/rd-44-infraestructura-para-el-desarrollo-sostenible/" target="_blank" rel="noopener">RD 2044: Infraestructura para el Desarrollo Sostenible</a></h3>
+        <p class="libro__autor"></p>
+        <div class="libro__compra"><span class="libro__precio">RD$1,000</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: RD 2044: Infraestructura para el Desarrollo Sostenible"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Colecciones -->
+<section class="orgullos-banda" id="colecciones">
+  <div class="contenedor orgullos">
+    <div class="colecciones__cabecera">
+      <h2 class="titulo-seccion destacado__encabezado">Colecciones</h2>
+      <div class="videos__flechas">
+        <button type="button" class="videos__flecha" data-pista="pista-colecciones" data-dir="-1" aria-label="Colecciones anteriores"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="videos__flecha" data-pista="pista-colecciones" data-dir="1" aria-label="Colecciones siguientes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="colecciones__pista" id="pista-colecciones" tabindex="0" role="group" aria-label="Carrusel de colecciones">
+    <a class="orgullo" href="#catalogo" style="--fondo:#c9d8f0">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg></span>
+      <h3 class="coleccion__nombre">Cátedra Juan Bosch</h3>
+      <p class="coleccion__texto">La vida, la obra y el pensamiento del escritor y presidente dominicano.</p>
+      <span class="coleccion__pie">Ver colección <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="orgullo" href="https://editorial.funglode.org/product/diccionario-cultural-dominicano-3/" target="_blank" rel="noopener" style="--fondo:#f1df9c">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 12l3-6 3 6M10 10h4"/></svg></span>
+      <h3 class="coleccion__nombre">Diccionario Cultural Dominicano</h3>
+      <p class="coleccion__texto">Personajes, instituciones, hechos y conceptos de la cultura dominicana, por Jimmy Sierra.</p>
+      <span class="coleccion__pie">1,164 entradas <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="orgullo" href="#catalogo" style="--fondo:#8fa8e6">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></span>
+      <h3 class="coleccion__nombre">Anuario Dominicano de Propiedad Intelectual</h3>
+      <p class="coleccion__texto">Estudios sobre derechos de autor, marcas y patentes en el país.</p>
+      <span class="coleccion__pie">5 números <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="orgullo" href="#catalogo" style="--fondo:#f0c419">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg></span>
+      <h3 class="coleccion__nombre">Cuadernos del OPD</h3>
+      <p class="coleccion__texto">Análisis con datos sobre salud pública y elecciones en la República Dominicana.</p>
+      <span class="coleccion__pie">2 títulos <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="orgullo" href="#catalogo" style="--fondo:#c9d8f0">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 5H4c0 3 1 5 3 5M17 5h3c0 3-1 5-3 5M12 13v4M8 20h8"/></svg></span>
+      <h3 class="coleccion__nombre">Premios Funglode/GFDD</h3>
+      <p class="coleccion__texto">Cuento, novela, poesía, ensayo y periodismo: las obras ganadoras de cada convocatoria.</p>
+      <span class="coleccion__pie">31 títulos <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="orgullo" href="#catalogo" style="--fondo:#f1df9c">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+      <h3 class="coleccion__nombre">Pensamiento Contemporáneo</h3>
+      <p class="coleccion__texto">Ideas y debates de hoy sobre América Latina, la democracia y el mundo.</p>
+      <span class="coleccion__pie">Ver colección <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="orgullo" href="#catalogo" style="--fondo:#8fa8e6">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21"/></svg></span>
+      <h3 class="coleccion__nombre">Estudios y Reflexiones</h3>
+      <p class="coleccion__texto">Investigaciones sobre economía, desarrollo sostenible, salud, historia y otros temas del país.</p>
+      <span class="coleccion__pie">15 títulos <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="orgullo" href="#catalogo" style="--fondo:#f0c419">
+      <span class="orgullo__icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+      <h3 class="coleccion__nombre">Tratados y Acuerdos Internacionales</h3>
+      <p class="coleccion__texto">Los tratados de la República Dominicana entre 1844 y 1998, reunidos por materia.</p>
+      <span class="coleccion__pie">6 títulos <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    </div>
+    <p class="ver-todos"><a class="bloque__enlace" href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener">Ver todas las colecciones <span class="flecha" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- Autores -->
+<section class="autores-banda" id="autores" aria-labelledby="autores-titulo">
+  <div class="contenedor autores">
+  <div class="autores__cabecera">
+    <h2 class="titulo-seccion titulo-seccion--etiqueta" id="autores-titulo">Autores</h2>
+    <div class="videos__flechas">
+      <button type="button" class="videos__flecha" data-pista="pista-autores" data-dir="-1" aria-label="Anteriores"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="videos__flecha" data-pista="pista-autores" data-dir="1" aria-label="Siguientes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="autores__pista" id="pista-autores" tabindex="0" role="group" aria-label="Carrusel de autores">
+    <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener" class="autor" style="--fondo:#c9d8f0">
+      <img class="autor__foto" src="img/autor-leonel-fernandez.jpg" alt="" width="112" height="112">
+      <span class="autor__nombre">Leonel Fernández</span>
+      <span class="autor__obra">Ideas en conflicto</span>
+      <span class="autor__pagina">10 títulos</span>
+    </a>
+    <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener" class="autor" style="--fondo:#f1df9c">
+      <img class="autor__foto" src="img/autor-natasha-despotovic.jpg" alt="" width="112" height="112">
+      <span class="autor__nombre">Natasha Despotovic</span>
+      <span class="autor__obra">Lo dominicano / All Things Dominican</span>
+      <span class="autor__pagina">5 títulos</span>
+    </a>
+    <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener" class="autor" style="--fondo:#8fa8e6">
+      <img class="autor__foto" src="img/autor-ana-carolina-blanco.jpg" alt="" width="112" height="112">
+      <span class="autor__nombre">Ana Carolina Blanco Haché</span>
+      <span class="autor__obra">Anuario Dominicano de Propiedad Intelectual</span>
+      <span class="autor__pagina">5 títulos</span>
+    </a>
+    <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener" class="autor" style="--fondo:#f0c419">
+      <img class="autor__foto" src="img/autor-laura-faxas.jpg" alt="" width="112" height="112">
+      <span class="autor__nombre">Laura Faxas</span>
+      <span class="autor__obra">El mito roto</span>
+      <span class="autor__pagina">3 títulos</span>
+    </a>
+    <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener" class="autor" style="--fondo:#c9d8f0">
+      <img class="autor__foto" src="img/autor-fernandez-rozas.jpg" alt="" width="112" height="112">
+      <span class="autor__nombre">José Carlos Fernández Rozas</span>
+      <span class="autor__obra">Derecho internacional privado de la República Dominicana</span>
+      <span class="autor__pagina">3 títulos</span>
+    </a>
+    <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener" class="autor" style="--fondo:#f1df9c">
+      <span class="autor__foto autor__foto--iniciales" aria-hidden="true">EM</span>
+      <span class="autor__nombre">Elina María Cruz</span>
+      <span class="autor__obra">Análisis de la programación de la televisión abierta dominicana</span>
+      <span class="autor__pagina">4 títulos</span>
+    </a>
+  </div>
+  <p class="ver-todos"><a class="bloque__enlace" href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener">Ver todos los autores <span class="flecha" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- Noticias -->
+<section class="contenedor tema" id="noticias">
+  <div class="destacado__cabecera">
+    <h2 class="titulo-seccion destacado__encabezado">Noticias</h2>
+    <a class="bloque__enlace" href="https://editorial.funglode.org/noticias/" target="_blank" rel="noopener">Ver todas las noticias <span class="flecha" aria-hidden="true">→</span></a>
+  </div>
+  <div class="tema__tarjetas noticias">
+    <a class="tema-tarjeta" href="https://editorial.funglode.org/editorial-funglode-organizo-el-coloquio-global-mexico-el-retorno-del-estado-neodesarrollista/" target="_blank" rel="noopener">
+      <img class="tema-tarjeta__img" src="img/noticia-1.jpg" alt="">
+      <span class="tema-tarjeta__titulo">Editorial Funglode organizó el Coloquio Global “México: ¿El retorno del Estado neodesarrollista?”</span>
+      <span class="tema-tarjeta__fecha">26 de septiembre de 2023</span>
+    </a>
+    <a class="tema-tarjeta" href="https://editorial.funglode.org/hace-falta-una-investigacion-sobre-la-historia-de-la-bachata-dominicana/" target="_blank" rel="noopener">
+      <img class="tema-tarjeta__img" src="img/noticia-2.jpg" alt="">
+      <span class="tema-tarjeta__titulo">“Hace falta una investigación sobre la historia de la bachata dominicana”</span>
+      <span class="tema-tarjeta__fecha">26 de septiembre de 2023</span>
+    </a>
+    <a class="tema-tarjeta" href="https://editorial.funglode.org/editorial-funglode-presento-el-libro-falsificaciones-y-plagios-medicos-y-otros-temas-periodisticos/" target="_blank" rel="noopener">
+      <img class="tema-tarjeta__img" src="img/noticia-3.jpg" alt="">
+      <span class="tema-tarjeta__titulo">Editorial Funglode presentó el libro “Falsificaciones y plagios médicos y otros temas periodísticos”</span>
+      <span class="tema-tarjeta__fecha">8 de junio de 2021</span>
+    </a>
+    <a class="tema-tarjeta" href="https://editorial.funglode.org/editorial-funglode-presento-la-novela-el-cristo-de-los-milagros/" target="_blank" rel="noopener">
+      <img class="tema-tarjeta__img" src="img/noticia-4.jpg" alt="">
+      <span class="tema-tarjeta__titulo">Editorial Funglode presentó la novela “El Cristo de los Milagros”</span>
+      <span class="tema-tarjeta__fecha">12 de mayo de 2021</span>
+    </a>
+  </div>
+</section>
+
+<!-- Catálogo y Revista GLOBAL -->
+<section class="publica" id="descargas" aria-labelledby="publica-titulo">
+  <div class="contenedor publica__interior">
+    <div class="publica__intro">
+      <h2 class="publica__titulo" id="publica-titulo">Más de Funglode</h2>
+      <p>Además de libros, publicamos una revista y un anuario.</p>
+      <a class="publica__enlace" href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener">Ver todos los libros <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="publica__tarjetas">
+      <a class="publica__tarjeta publica__tarjeta--sangrada" href="https://editorial.funglode.org/catalogo-2023/" target="_blank" rel="noopener">
+        <span class="publica__nombre">Catálogo</span>
+        <span class="publica__texto">Edición 2026-2027, con los libros editados desde el año 2000.</span>
+        <span class="publica__tapa"><img src="img/catalogo.jpg" alt=""></span>
+      </a>
+      <a class="publica__tarjeta publica__tarjeta--sangrada" href="https://ggarciadcz.github.io/revista-global/" target="_blank" rel="noopener">
+        <span class="publica__nombre">Revista GLOBAL</span>
+        <span class="publica__texto">Ensayo, historia, política y cultura.</span>
+        <span class="publica__tapa"><img src="img/global-106.jpg" alt=""></span>
+      </a>
+      <a class="publica__tarjeta publica__tarjeta--sangrada" href="https://anudopi.funglode.org/" target="_blank" rel="noopener">
+        <span class="publica__nombre">ANUDOPI</span>
+        <span class="publica__texto">Anuario Dominicano de Propiedad Intelectual.</span>
+        <span class="publica__tapa"><img src="img/tapa-anudopi.jpg" alt=""></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Libros que solo salen en la búsqueda -->
+<template id="mas-libros">
+      <article class="libro" data-id="27" data-titulo="Juan Bosch en Cuba, tomo I" data-autor="Luis F. Céspedes Espinosa, compilador" data-precio="500" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/juan-bosch-en-cuba-tomo-i-coleccion-catedra-juan-bosch/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-27.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/juan-bosch-en-cuba-tomo-i-coleccion-catedra-juan-bosch/" target="_blank" rel="noopener">Juan Bosch en Cuba, tomo I</a></h3>
+        <p class="libro__autor">Luis F. Céspedes Espinosa, compilador</p>
+        <div class="libro__compra"><span class="libro__precio">RD$500</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Juan Bosch en Cuba, tomo I"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="28" data-titulo="Ideas en conflicto. Diálogo póstumo entre Juan Bosch y John Bartlow Martin" data-autor="Leonel Fernández" data-precio="1000" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/ideas-en-conflicto-dialogo-postumo-entre-juan-bosch-y-john-bartlow-martin/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-28.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/ideas-en-conflicto-dialogo-postumo-entre-juan-bosch-y-john-bartlow-martin/" target="_blank" rel="noopener">Ideas en conflicto. Diálogo póstumo entre Juan Bosch y John Bartlow Martin</a></h3>
+        <p class="libro__autor">Leonel Fernández</p>
+        <div class="libro__compra"><span class="libro__precio">RD$1,000</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: Ideas en conflicto. Diálogo póstumo entre Juan Bosch y John Bartlow Martin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+      <article class="libro" data-id="29" data-titulo="De América soy hijo" data-autor="Armando Hart Dávalos" data-precio="300" data-tema="Política">
+        <a class="libro__tapa" href="https://editorial.funglode.org/product/de-america-soy-hijo-coleccion-catedra-juan-bosch/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/libro-29.jpg" alt=""></a>
+        <h3 class="libro__titulo"><a href="https://editorial.funglode.org/product/de-america-soy-hijo-coleccion-catedra-juan-bosch/" target="_blank" rel="noopener">De América soy hijo</a></h3>
+        <p class="libro__autor">Armando Hart Dávalos</p>
+        <div class="libro__compra"><span class="libro__precio">RD$300</span><button type="button" class="libro__anadir" aria-label="Añadir al carrito: De América soy hijo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Añadir</span></button></div>
+      </article>
+</template>
+
+<!-- Pie -->
+<footer class="pie" id="contacto">
+  <div class="contenedor pie__interior">
+    <div class="pie__marca"><img src="img/logo-editorial.png" alt="Editorial Funglode"></div>
+    <div class="pie__col pie__contacto">
+      <p>C/ César Nicolás Penson #141, La Esperilla.<br>Santo Domingo, República Dominicana.</p>
+      <p>Lunes a viernes, de 9:00 a. m. a 5:00 p. m.</p>
+    </div>
+    <div class="pie__col pie__col--linea pie__enlaces">
+      <a href="https://editorial.funglode.org/quienes-somos/" target="_blank" rel="noopener">Sobre nosotros</a>
+      <a href="https://editorial.funglode.org/contact/" target="_blank" rel="noopener">Contacto</a>
+      <a href="https://editorial.funglode.org/shop/" target="_blank" rel="noopener">Tienda</a>
+    </div>
+    <div class="pie__col pie__col--linea pie__sociales">
+      <div class="pie__titulo">Síguenos</div>
+      <div class="pie__redes"><a href="https://www.instagram.com/editorialfunglode/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/user/FUNGLODE" target="_blank" rel="noopener">YouTube</a></div>
+    </div>
+  </div>
+  <div class="contenedor pie__legal">Editorial Funglode, una iniciativa de Funglode. Maqueta de diseño: el carrito es de muestra y no procesa compras.<br>Fotos provisionales del banner, recortadas, de Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Close-up_Acoustic_Guitar.jpg" target="_blank" rel="noopener">Pisethinfo</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="license noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Saman%C3%A1_San_Pedro_Evangelical_Church_(La_Churcha).jpg" target="_blank" rel="noopener">Dr. Thomas Liptak</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Antiguo_Congreso_Nacional,_CABA_04.jpg" target="_blank" rel="noopener">Cacen Gymraeg</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:City_College_of_New_York_November_2016.jpg" target="_blank" rel="noopener">King of Hearts</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">CC BY-SA 4.0</a>).</div>
+</footer>
+
+<!-- Carrito de muestra -->
+<dialog class="carrito" id="carrito" aria-labelledby="carrito-titulo">
+  <div class="carrito__cab"><h2 id="carrito-titulo">Tu carrito</h2><button type="button" class="carrito__cerrar" id="cerrar-carrito" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <ul class="carrito__lista" id="carrito-lista"></ul>
+  <div class="carrito__pie"><div class="carrito__total"><span>Total</span><strong id="carrito-total"></strong></div><p>Carrito de muestra. Las compras se hacen en la tienda actual.</p></div>
+</dialog>
+
+<script src="js/editorial.js"></script>
+</body>
+</html>
