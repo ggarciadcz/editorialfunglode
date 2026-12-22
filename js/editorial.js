@@ -3,6 +3,21 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const rd = (n) => 'RD$' + n.toLocaleString('en-US');
 
+  /* Versión oscura o crema del banner. Solo para la maqueta */
+  const versiones = $$('.version button');
+  const marcar = () => {
+    const crema = document.body.classList.contains('crema');
+    for (const b of versiones) b.setAttribute('aria-pressed', (b.dataset.version === 'crema') === crema);
+  };
+  for (const b of versiones) {
+    b.addEventListener('click', () => {
+      document.body.classList.toggle('crema', b.dataset.version === 'crema');
+      try { localStorage.setItem('version-banner', b.dataset.version); } catch {}
+      marcar();
+    });
+  }
+  marcar();
+
   /* Pestañas de temas */
   const tabs = $$('[role="tab"]');
   const elegir = (tab) => {

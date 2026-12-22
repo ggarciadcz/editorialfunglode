@@ -1,0 +1,47 @@
+/* Versión crema del banner: el mismo diseño de css/cine.css con el fondo del banner original.
+   Se activa con la clase "crema" en <body>. El botón de abajo cambia entre las dos versiones */
+.crema { --noche: var(--crema); }
+.crema .portales { background: #222a6b; }
+/* La foto se borra más lejos del texto, porque el texto oscuro necesita el fondo limpio */
+.crema .banner__fondo {
+  -webkit-mask-image: linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, .14) 28%, #000 64%), linear-gradient(0deg, transparent, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, .14) 28%, #000 64%), linear-gradient(0deg, transparent, #000 38%);
+}
+.crema .banner__lamina--foto::before { background: linear-gradient(180deg, rgba(244, 241, 234, .96), rgba(244, 241, 234, .84) 95px, transparent 230px); }
+.crema .banner__lamina--foto .numero__titulo { color: var(--azul); }
+.crema .banner__lamina--foto .numero__resumen { color: var(--tinta); }
+.crema .banner__lamina--foto .numero__etiqueta, .crema .banner__dato, .crema .banner__precio svg { color: #7a5e00; }
+.crema .banner__lamina--foto .numero__portada { box-shadow: 0 18px 44px rgba(1, 28, 61, .32); }
+.crema .banner__anadir { background: var(--azul); color: #fff; }
+.crema .banner__anadir:hover { background: var(--azul-oscuro); }
+.crema .banner__ver { background: rgba(2, 70, 147, .13); color: var(--azul); }
+.crema .banner__ver:is(:hover, :focus-visible) { color: #7a5e00; }
+.crema .banner__precio { color: var(--azul-oscuro); }
+.crema .banner__precio s { color: var(--gris); }
+.crema .banner__precio span:last-child { border-left-color: rgba(1, 47, 99, .35); }
+/* Cabecera en sus colores de siempre */
+.crema .cabecera:not(.con-mega) .cabecera__logo img { filter: none; }
+.crema .cabecera:not(.con-mega) :is(.menu__boton, .menu > a) { color: var(--azul); }
+.crema .cabecera:not(.con-mega) .menu > a:hover { color: var(--dorado-texto); }
+.crema .cabecera:not(.con-mega) .buscador input { border-color: var(--gris-control); }
+.crema .cabecera:not(.con-mega) .buscador:focus-within { box-shadow: none; }
+.crema .cabecera:not(.con-mega) .buscador:focus-within input { border-color: var(--azul); }
+@media (max-width: 1140px) {
+  .crema .banner__lamina--foto::before { background: linear-gradient(180deg, rgba(244, 241, 234, .96), rgba(244, 241, 234, .86) 160px, transparent 300px), linear-gradient(90deg, rgba(244, 241, 234, .92) 50%, transparent 88%); }
+}
+@media (max-width: 720px) {
+  .crema .banner__lamina--foto::before { background: none; }
+  .crema .banner__fondo { -webkit-mask-image: linear-gradient(0deg, transparent, #000 60%); mask-image: linear-gradient(0deg, transparent, #000 60%); }
+}
+
+/* Botón para comparar las dos versiones. Es de la maqueta, no del sitio final */
+.version { position: fixed; right: 24px; bottom: 24px; z-index: 25; display: flex; gap: 4px; padding: 5px; border-radius: 28px; background: #fff; box-shadow: 0 0 0 1px rgba(1, 28, 61, .12), 0 10px 30px rgba(1, 28, 61, .28); }
+.version button { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px 0 13px; border: 0; border-radius: 22px; background: none; color: var(--texto); font-size: 15px; font-weight: 600; transition: background .2s ease, color .2s ease; }
+.version button:hover { background: #eef1f6; }
+.version button[aria-pressed="true"] { background: var(--azul); color: #fff; }
+.version i { width: 18px; height: 18px; border-radius: 50%; background: #020a17; box-shadow: 0 0 0 1.5px rgba(150, 160, 180, .7); }
+.version button[data-version="crema"] i { background: #f4f1ea; }
+@media (max-width: 720px) {
+  .version { right: 50%; bottom: 14px; transform: translateX(50%); }
+}
+@media print { .version { display: none; } }

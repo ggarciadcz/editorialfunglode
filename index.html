@@ -13,8 +13,10 @@
 <link rel="stylesheet" href="css/global.css">
 <link rel="stylesheet" href="css/editorial.css">
 <link rel="stylesheet" href="css/cine.css">
+<link rel="stylesheet" href="css/crema.css">
 </head>
 <body class="cine">
+<script src="js/version.js"></script>
 
 <!-- Portales Funglode -->
 <nav class="portales" aria-label="Portales Funglode">
@@ -652,6 +654,12 @@
   <ul class="carrito__lista" id="carrito-lista"></ul>
   <div class="carrito__pie"><div class="carrito__total"><span>Total</span><strong id="carrito-total"></strong></div><p>Carrito de muestra. Las compras se hacen en la tienda actual.</p></div>
 </dialog>
+
+<!-- Cambiar entre la versión oscura y la crema. Solo para la maqueta -->
+<div class="version" role="group" aria-label="Versión del banner">
+  <button type="button" data-version="oscura" aria-pressed="true"><i aria-hidden="true"></i>Oscura</button>
+  <button type="button" data-version="crema" aria-pressed="false"><i aria-hidden="true"></i>Crema</button>
+</div>
 
 <script src="js/editorial.js"></script>
 </body>

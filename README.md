@@ -11,7 +11,7 @@ Sin conexión: descarga el repositorio (Code > Download ZIP), descomprímelo y a
 ## Contenido
 
 - `index.html`: la página. La genera `herramientas/build.py`, así que los cambios de contenido van en ese archivo.
-- `css/global.css`: estilos de Revista GLOBAL. `css/editorial.css`: lo que se suma para la Editorial. `css/cine.css`: el banner oscuro y la cabecera sobre él.
+- `css/global.css`: estilos de Revista GLOBAL. `css/editorial.css`: lo que se suma para la Editorial. `css/cine.css`: el banner oscuro y la cabecera sobre él. `css/crema.css`: la versión crema del banner y el botón para cambiar entre las dos.
 - `js/editorial.js`: banner, mega menús, carruseles, buscador y carrito de muestra.
 - `img/`: portadas, fotos y logos.
 
