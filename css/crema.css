@@ -2,12 +2,8 @@
    Se activa con la clase "crema" en <body>. El botón de abajo cambia entre las dos versiones */
 .crema { --noche: var(--crema); }
 .crema .portales { background: #222a6b; }
-/* La foto se borra más lejos del texto, porque el texto oscuro necesita el fondo limpio */
-.crema .banner__fondo {
-  -webkit-mask-image: linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, .14) 28%, #000 64%), linear-gradient(0deg, transparent, #000 38%);
-  mask-image: linear-gradient(90deg, transparent 6%, rgba(0, 0, 0, .14) 28%, #000 64%), linear-gradient(0deg, transparent, #000 38%);
-}
-.crema .banner__lamina--foto::before { background: linear-gradient(180deg, rgba(244, 241, 234, .96), rgba(244, 241, 234, .84) 95px, transparent 230px); }
+/* Fondo liso, sin imagen */
+.crema .banner__fondo, .crema .banner__lamina--foto::before { display: none; }
 .crema .banner__lamina--foto .numero__titulo { color: var(--azul); }
 .crema .banner__lamina--foto .numero__resumen { color: var(--tinta); }
 .crema .banner__lamina--foto .numero__etiqueta, .crema .banner__dato, .crema .banner__precio svg { color: #7a5e00; }
@@ -26,12 +22,8 @@
 .crema .cabecera:not(.con-mega) .buscador input { border-color: var(--gris-control); }
 .crema .cabecera:not(.con-mega) .buscador:focus-within { box-shadow: none; }
 .crema .cabecera:not(.con-mega) .buscador:focus-within input { border-color: var(--azul); }
-@media (max-width: 1140px) {
-  .crema .banner__lamina--foto::before { background: linear-gradient(180deg, rgba(244, 241, 234, .96), rgba(244, 241, 234, .86) 160px, transparent 300px), linear-gradient(90deg, rgba(244, 241, 234, .92) 50%, transparent 88%); }
-}
 @media (max-width: 720px) {
-  .crema .banner__lamina--foto::before { background: none; }
-  .crema .banner__fondo { -webkit-mask-image: linear-gradient(0deg, transparent, #000 60%); mask-image: linear-gradient(0deg, transparent, #000 60%); }
+  .crema .banner__interior { padding-top: 40px; }
 }
 
 /* Botón para comparar las dos versiones. Es de la maqueta, no del sitio final */

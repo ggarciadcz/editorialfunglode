@@ -143,23 +143,13 @@ def botones(n):
           </div>
           <p class="banner__precio">{trazo("M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6",20)}<strong>{rd(p)}</strong>{f'<s><span class="solo-lectores">Antes </span>{rd(antes)}</s>' if antes else ''}<span>Disponible</span></p>
 """
-# OJO: estas cuatro fotos son provisionales y su licencia (CC BY-SA) exige crédito. Gabo pidió quitar el crédito porque
-# pondrá fotos propias: hay que cambiarlas ANTES de compartir la página o ponerla en línea.
-# FOTO: foto de fondo opcional de cada lámina, {número de libro: (archivo, crédito, página de origen)}. Con foto, el texto pasa a blanco sobre un velo azul
-FOTO={0:('fondo-guitarra.jpg','Pisethinfo, CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Close-up_Acoustic_Guitar.jpg'),
-1:('fondo-iglesia.jpg','Dr. Thomas Liptak, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Saman%C3%A1_San_Pedro_Evangelical_Church_(La_Churcha).jpg'),
-2:('fondo-congreso.jpg','Cacen Gymraeg, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Antiguo_Congreso_Nacional,_CABA_04.jpg'),
-3:('fondo-city-college.jpg','King of Hearts, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:City_College_of_New_York_November_2016.jpg')}
-# La licencia de estas fotos exige crédito, enlace y aviso de cambios: va en letra pequeña al pie de la página. Con fotos propias se deja FOTO sin crédito y desaparece
-def _cred(c,u):
-    lic=c.split(', CC ')[1]; tipo,ver=lic.rsplit(' ',1)
-    return f'<a href="{u}" target="_blank" rel="noopener">{c.split(", CC ")[0]}</a> (<a href="https://creativecommons.org/licenses/{tipo.lower()}/{ver}/" target="_blank" rel="license noopener">CC {lic}</a>)'
-_cs=[_cred(c,u) for _,c,u in FOTO.values() if c]
-creditos='<br>Fotos provisionales del banner, recortadas, de Wikimedia Commons: '+', '.join(_cs)+'.' if _cs else ''
+# FOTO: foto propia de fondo para una lámina, {número de libro: 'archivo.jpg'}. Sin foto, el fondo es la portada del libro desenfocada
+FOTO={}
 def lamina(k,n,img,wh,eti,txt):
     t,a,p,_,tm=B[n]; h='h1' if k==0 else 'h2'; f=FOTO.get(n)
-    return f"""    <div class="banner__lamina{' activa' if k==0 else ''}{' banner__lamina--foto' if f else ''}" role="group" aria-label="{k+1} de {len(BAN)}"{'' if k==0 else ' inert'}>
-{f'      <img class="banner__fondo" src="img/{f[0]}" alt="">' + chr(10) if f else ''}      <div class="contenedor banner__interior">
+    return f"""    <div class="banner__lamina{' activa' if k==0 else ''} banner__lamina--foto" role="group" aria-label="{k+1} de {len(BAN)}"{'' if k==0 else ' inert'}>
+      <img class="banner__fondo{'' if f else ' banner__fondo--portada'}" src="img/{f or img}" alt="">
+      <div class="contenedor banner__interior">
         <div class="numero__texto" data-id="{n}" data-titulo="{E(t)}" data-autor="{E(a)}" data-precio="{p}" data-tema="{tm}">
           <div class="numero__etiqueta">{eti}</div>
           <{h} class="numero__titulo"><a href="{url(n)}" target="_blank" rel="noopener">{E(t)}</a></{h}>
@@ -396,7 +386,7 @@ out=f'''<!DOCTYPE html>
       <div class="pie__redes"><a href="https://www.instagram.com/editorialfunglode/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/user/FUNGLODE" target="_blank" rel="noopener">YouTube</a></div>
     </div>
   </div>
-  <div class="contenedor pie__legal">Editorial Funglode, una iniciativa de Funglode. Maqueta de diseño: el carrito es de muestra y no procesa compras.{creditos}</div>
+  <div class="contenedor pie__legal">Editorial Funglode, una iniciativa de Funglode. Maqueta de diseño: el carrito es de muestra y no procesa compras.</div>
 </footer>
 
 <!-- Carrito de muestra -->

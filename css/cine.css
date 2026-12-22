@@ -11,6 +11,8 @@
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 .cine .banner__lamina--foto::before { background: linear-gradient(180deg, rgba(2, 10, 23, .88), rgba(2, 10, 23, .55) 110px, transparent 230px); }
+/* Sin foto propia, el fondo es la portada del libro desenfocada. Sobresale para que el desenfoque no deje bordes claros */
+.cine .banner__fondo--portada { top: -80px; right: -80px; width: calc(72% + 80px); height: calc(100% + 160px); filter: blur(44px) saturate(1.25) brightness(.8); }
 .cine .banner__interior { padding-top: 150px; padding-bottom: 96px; }
 .cine .banner__interior .numero__texto { flex-basis: 680px; }
 .cine .banner__interior .numero__portada { height: 380px; }
@@ -63,6 +65,10 @@
   .cine .banner__fondo {
     width: 100%; height: 400px; bottom: auto;
     -webkit-mask: linear-gradient(0deg, transparent, #000 60%); mask: linear-gradient(0deg, transparent, #000 60%);
+  }
+  .cine .banner__fondo--portada {
+    left: -60px; right: auto; max-width: none; width: calc(100% + 120px); height: 540px; filter: blur(30px) saturate(1.25) brightness(.8);
+    -webkit-mask: linear-gradient(0deg, transparent 4%, #000 55%, #000 74%, transparent 86%); mask: linear-gradient(0deg, transparent 4%, #000 55%, #000 74%, transparent 86%);
   }
   .cine .banner__interior { padding-top: 130px; padding-bottom: 64px; gap: 28px; }
   .banner__compra { gap: 10px; }
